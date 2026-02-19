@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>พรรคสร้างผู้นำ - มหาวิทยาลัยราชภัฏภูเก็ต</title>
+    <style>
+        /* ตั้งค่าพื้นฐาน */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sarabun', 'Kanit', sans-serif; /* แนะนำให้ใช้ Font ไทยสวยๆ จาก Google Fonts */
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* โทนสีของพรรค (สีส้ม) */
+        :root {
+            --primary-orange: #FF6600;
+            --light-orange: #FFF0E6;
+            --dark-orange: #CC5200;
+        }
+
+        /* ส่วนน้อมรำลึกพระพันปีหลวง (ใช้โทนฟ้า-ทองตามธรรมเนียม) */
+        .royal-tribute {
+            background: linear-gradient(135deg, #E6F3FF 0%, #B3D9FF 100%);
+            color: #003366;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 5px solid #FFD700; /* ขอบสีทอง */
+        }
+        .royal-tribute h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #004080;
+        }
+        .royal-tribute p {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .royal-tribute .sign {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* แถบเมนูนำทาง (Navbar) */
+        nav {
+            background-color: var(--primary-orange);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #FFE6CC;
+        }
+
+        /* ส่วนหัวของพรรค (Hero Section) */
+        .hero {
+            background-color: var(--light-orange);
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary-orange);
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+        }
+        .btn {
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: var(--dark-orange);
+        }
+
+        /* ส่วนเนื้อหา (Sections) */
+        section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        section h2 {
+            text-align: center;
+            color: var(--primary-orange);
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        /* นโยบาย (Policies) */
+        .policies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .policy-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary-orange);
+        }
+        .policy-card h3 {
+            color: var(--dark-orange);
+            margin-bottom: 10px;
+        }
+
+        /* ส่วนท้าย (Footer) */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        footer p {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="royal-tribute">
+        <h2>ทรงพระเจริญ</h2>
+        <p>ทีฆายุกา โหตุ มหาราชินี</p>
+        <p>เนื่องในโอกาสวันเฉลิมพระชนมพรรษา</p>
+        <p>สมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง</p>
+        <div class="sign">
+            ด้วยเกล้าด้วยกระหม่อม ขอเดชะ<br>
+            ข้าพระพุทธเจ้า คณะผู้จัดตั้งพรรคสร้างผู้นำ มหาวิทยาลัยราชภัฏภูเก็ต
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">พรรคสร้างผู้นำ PKRU</div>
+        <ul>
+            <li><a href="#about">เกี่ยวกับเรา</a></li>
+            <li><a href="#policies">นโยบาย</a></li>
+            <li><a href="#contact">ติดต่อ</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>พรรคสร้างผู้นำ</h1>
+        <p>กล้าคิด กล้าทำ กล้านำการเปลี่ยนแปลง เพื่อยกระดับคุณภาพชีวิตและสวัสดิการของนักศึกษามหาวิทยาลัยราชภัฏภูเก็ต (PKRU) ทุกคน เราพร้อมเป็นกระบอกเสียงและสร้างสรรค์สิ่งใหม่ๆ ไปด้วยกัน!</p>
+        <a href="#policies" class="btn">ดูนโยบายของเรา</a>
+    </header>
+
+    <section id="about">
+        <h2>อุดมการณ์ของพรรค</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+            พรรคสร้างผู้นำ ก่อตั้งขึ้นจากการรวมตัวของนักศึกษาที่มีความมุ่งมั่นอยากเห็นมหาวิทยาลัยราชภัฏภูเก็ตพัฒนาไปในทิศทางที่ดีขึ้น เราเชื่อมั่นในพลังของคนรุ่นใหม่ และให้ความสำคัญกับการมีส่วนร่วมของนักศึกษาทุกคน เพื่อสร้างสรรค์สังคมจำลองในรั้วมหาวิทยาลัยให้น่าอยู่ ปลอดภัย และตอบโจทย์ชีวิตวัยเรียนอย่างแท้จริง
+        </p>
+    </section>
+
+    <section id="policies">
+        <h2>นโยบายหลักของเรา</h2>
+        <div class="policies-grid">
+            <div class="policy-card">
+                <h3>🧡 สวัสดิการนักศึกษาต้องมาก่อน</h3>
+                <p>ผลักดันเรื่องการปรับปรุงจุดพักผ่อน เพิ่มปลั๊กไฟ และจุดให้บริการ Wi-Fi ให้ครอบคลุมทุกคณะ รวมถึงดูแลเรื่องราคาและคุณภาพอาหารในโรงอาหาร</p>
+            </div>
+            <div class="policy-card">
+                <h3>🧡 พื้นที่แห่งการสร้างสรรค์</h3>
+                <p>สนับสนุนงบประมาณและพื้นที่สำหรับชมรมต่างๆ ให้จัดกิจกรรมได้อย่างเต็มที่ ไม่ว่าจะเป็นด้านวิชาการ กีฬา ดนตรี หรือศิลปะวัฒนธรรม</p>
+            </div>
+            <div class="policy-card">
+                <h3>🧡 เสียงของคุณมีความหมาย</h3>
+                <p>เปิดช่องทางรับเรื่องร้องเรียนและข้อเสนอแนะออนไลน์ 24 ชั่วโมง โดยรับประกันว่าทุกปัญหาจะถูกนำเข้าสู่ที่ประชุมเพื่อหาทางแก้ไขอย่างโปร่งใส</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>&copy; 2026 พรรคสร้างผู้นำ - มหาวิทยาลัยราชภัฏภูเก็ต (PKRU)</p>
+        <p>ติดต่อเรา: Facebook / Instagram (ใส่ลิงก์ของคุณที่นี่)</p>
+    </footer>
+
+</body>
+</html>
